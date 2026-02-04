@@ -1,0 +1,408 @@
+﻿@model WebApplication10.Models.LoginViewModel
+@{
+    Layout = null; // Or use your site layout if preferred
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In – Time & Leave</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+        :root {
+            --brand-primary: #1565D8; /* Replicon-like blue */
+            --brand-primary-2: #1E88E5;
+            --bg: #0B1020;
+            --card: #FFFFFF;
+            --text: #0F172A;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --shadow: 0 20px 50px rgba(0,0,0,.15);
+            --focus: 0 0 0 3px rgba(21,101,216,.25);
+        }
+
+        html, body {
+            height: 100%;
+            background: radial-gradient(1200px 800px at 10% -10%, rgba(49,130,206,.25), transparent 60%), radial-gradient(1000px 700px at 100% 0%, rgba(21,101,216,.25), transparent 55%), linear-gradient(180deg, #0B1220 0%, #0B0F1A 100%);
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        }
+
+        .page-shell {
+            min-height: 100%;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            align-items: stretch;
+        }
+
+        /* Left brand/hero panel */
+        .hero-panel {
+            position: relative;
+            padding: 48px;
+            color: #E6F0FF;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            color: #EAF2FF;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-2));
+            display: grid;
+            place-items: center;
+            color: white;
+            font-weight: 700;
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,.15);
+        }
+
+        .brand-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: .2px;
+        }
+
+        .hero-content {
+            max-width: 560px;
+        }
+
+        .hero-title {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero-sub {
+            margin-top: .75rem;
+            color: #C7D7F7;
+            font-size: 1rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 24px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 12px;
+            padding: 14px 16px;
+            min-width: 160px;
+            background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+            backdrop-filter: blur(4px);
+        }
+
+            .stat .kpi {
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: #fff;
+            }
+
+            .stat .label {
+                font-size: .85rem;
+                color: #D0DBFF;
+            }
+
+        /* Right login card panel */
+        .auth-panel {
+            display: grid;
+            place-items: center;
+            padding: 32px;
+        }
+
+        .auth-card {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 440px;
+            padding: 32px;
+        }
+
+        .auth-title {
+            font-weight: 800;
+            font-size: 1.5rem;
+            margin-bottom: .25rem;
+        }
+
+        .auth-sub {
+            color: var(--muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            padding: .8rem .9rem;
+        }
+
+            .form-control:focus {
+                border-color: var(--brand-primary);
+                box-shadow: var(--focus);
+            }
+
+        .input-group-text {
+            background: #F8FAFC;
+            border-color: var(--border);
+        }
+
+        .btn-primary {
+            background: var(--brand-primary);
+            border-color: var(--brand-primary);
+            font-weight: 700;
+            border-radius: 12px;
+            padding: .75rem 1rem;
+        }
+
+            .btn-primary:hover {
+                background: #0E59BE;
+                border-color: #0E59BE;
+            }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            background: #fff;
+            border-radius: 12px;
+            font-weight: 600;
+            color: #0F172A;
+        }
+
+            .btn-outline:hover {
+                background: #F8FAFC;
+            }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 16px 0;
+            color: #64748B;
+            font-size: .9rem;
+        }
+
+            .divider::before, .divider::after {
+                content: "";
+                height: 1px;
+                flex: 1;
+                background: var(--border);
+            }
+
+        .form-help {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .small-link a {
+            color: var(--brand-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+            .small-link a:hover {
+                text-decoration: underline;
+            }
+
+        .footer-links {
+            text-align: center;
+            color: #94A3B8;
+            font-size: .9rem;
+            margin-top: 16px;
+        }
+
+            .footer-links a {
+                color: #8CB7FF;
+                text-decoration: none;
+            }
+
+                .footer-links a:hover {
+                    text-decoration: underline;
+                }
+
+        @@media (max-width: 992px) {
+            .page-shell
+
+        {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-panel {
+            display: none;
+        }
+        /* Hide brand hero on smaller screens for focused login */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-shell">
+
+        <!-- Left hero / brand (Replicon-like clean enterprise feel) -->
+        <aside class="hero-panel">
+            <header>
+                <a class="brand" href="#">
+                    <div class="brand-logo">T</div>
+                    <div class="brand-name">Time &amp; Leave</div>
+                </a>
+            </header>
+
+            <section class="hero-content">
+                <h1 class="hero-title">Track time, manage leave, and stay compliant.</h1>
+                <p class="hero-sub">Sign in to submit timesheets, request time off, and view project allocations — all in one place.</p>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="kpi">99.95%</div>
+                        <div class="label">Uptime</div>
+                    </div>
+                    <div class="stat">
+                        <div class="kpi">SSO</div>
+                        <div class="label">Microsoft &amp; Google</div>
+                    </div>
+                    <div class="stat">
+                        <div class="kpi">GDPR</div>
+                        <div class="label">Compliant</div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer-links">
+                © @DateTime.UtcNow.Year Your Company · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Help</a>
+            </footer>
+        </aside>
+
+        <!-- Right auth card -->
+        <main class="auth-panel">
+            <div class="auth-card">
+                <h2 class="auth-title">Sign in</h2>
+                <div class="auth-sub">Access your timesheets and leave requests</div>
+
+                @* Validation Summary *@
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <form asp-action="Login" method="post">
+                    @Html.AntiForgeryToken()
+
+                    @* Optional Company / Domain (uncomment if your model has Company) *@
+                    @* <div class="mb-3">
+                    <label class="form-label" for="Company">Company</label>
+                    <input id="Company" name="Company" class="form-control" placeholder="e.g., acme" autocomplete="organization"/>
+                    <div class="form-text text-muted">Your company subdomain or ID</div>
+                </div> *@
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" placeholder="name@company.com" autocomplete="username" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-2">
+                        <label asp-for="Password" class="form-label"></label>
+                        <div class="input-group">
+                            <input asp-for="Password" type="password" class="form-control" id="Password" placeholder="Your password" autocomplete="current-password" />
+                            <button class="input-group-text" type="button" id="togglePwd" aria-label="Show password">
+                                <!-- eye icon -->
+                                <svg id="eyeOpen" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                <svg id="eyeClosed" style="display:none" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 3l18 18" />
+                                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                                    <path d="M9.9 4.2a10.44 10.44 0 0 1 2.1-.2c7 0 11 8 11 8a18.4 18.4 0 0 1-5 5" />
+                                    <path d="M6.6 6.6C3.5 8.3 1 12 1 12a18.2 18.2 0 0 0 8 6.7" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-help mb-3">
+                        <div class="form-check">
+                            <!-- Uncomment if your model has RememberMe -->
+                            @* <input class="form-check-input" type="checkbox" id="RememberMe" name="RememberMe" />
+                        <label class="form-check-label" for="RememberMe">Keep me signed in</label> *@
+
+                            <!-- Or a plain checkbox without binding -->
+                            <input class="form-check-input" type="checkbox" id="RememberMePlain" />
+                            <label class="form-check-label" for="RememberMePlain">Keep me signed in</label>
+                        </div>
+                        <div class="small-link"><a asp-controller="Account" asp-action="ForgotPassword">Forgot password?</a></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Sign in</button>
+
+                    <div class="divider">or continue with</div>
+
+                    <div class="d-grid gap-2">
+                        <a class="btn btn-outline d-flex align-items-center justify-content-center gap-2"
+                           asp-controller="ExternalAuth" asp-action="Challenge" asp-route-provider="Microsoft">
+                            <!-- Microsoft icon -->
+                            <svg width="18" height="18" viewBox="0 0 23 23"><rect width="10" height="10" x="1" y="1" fill="#F25022" /><rect width="10" height="10" x="12" y="1" fill="#7FBA00" /><rect width="10" height="10" x="1" y="12" fill="#00A4EF" /><rect width="10" height="10" x="12" y="12" fill="#FFB900" /></svg>
+                            Sign in with Microsoft
+                        </a>
+                        <a class="btn btn-outline d-flex align-items-center justify-content-center gap-2"
+                           asp-controller="ExternalAuth" asp-action="Challenge" asp-route-provider="Google">
+                            <!-- Google icon -->
+                            <svg width="18" height="18" viewBox="0 0 24 24">
+                                <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.2-1.7 3.6-5.5 3.6-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.7 2.2 14.5 1.2 12 1.2 6.9 1.2 2.8 5.3 2.8 10.4S6.9 19.6 12 19.6c7.2 0 8.9-5 8.4-7.9H12z" />
+                            </svg>
+                            Sign in with Google
+                        </a>
+                    </div>
+
+                    <div class="footer-links">
+                        Having trouble? <a href="#">Contact support</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        // Show/Hide password
+        (function(){
+            const btn = document.getElementById('togglePwd');
+            if(!btn) return;
+            const input = document.getElementById('Password');
+            const eyeOpen = document.getElementById('eyeOpen');
+            const eyeClosed = document.getElementById('eyeClosed');
+
+            btn.addEventListener('click', () => {
+                const isPwd = input.getAttribute('type') === 'password';
+                input.setAttribute('type', isPwd ? 'text' : 'password');
+                eyeOpen.style.display = isPwd ? 'none' : 'inline';
+                eyeClosed.style.display = isPwd ? 'inline' : 'none';
+                btn.setAttribute('aria-label', isPwd ? 'Hide password' : 'Show password');
+            });
+        })();
+    </script>
+
+</body>
+</html>
+``
